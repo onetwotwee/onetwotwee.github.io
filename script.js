@@ -14,7 +14,7 @@
 
   const worm = document.querySelector('#worm-button');
   const speech = document.querySelector('#worm-speech');
-  const puns = ['Currently conducting root cause analysis.','Sometimes you have to think outside the planter box.','The plot thickens. So does the soil.','Working out the bugs. Please don’t tell the other bugs.','I’m a big believer in organic growth.','Teamwork makes the dirt work.','Still digging for answers.'];
+  const puns = ['Currently conducting root cause analysis.','Sometimes you have to think outside the planter box.','Every good story has a plot.','Working out the bugs. Please don’t tell the other bugs.','I’m a big believer in organic growth.','Teamwork makes the dirt work.','Still digging for answers.'];
   let punIndex = 0;
   if (worm && speech) worm.addEventListener('click', () => {
     speech.textContent = puns[punIndex++ % puns.length];
