@@ -20,37 +20,3 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.water-drops{opacity:1}.tool-roll.in-view{clip-path:none}}
 /* Final visual polish: illustrated soil details and a continuous cave ceiling. */
 h1,h2{font-weight:600}.cave-art{max-height:none}.buried-object{position:absolute;width:clamp(60px,8vw,110px);opacity:.76;pointer-events:none;z-index:0}.buried-left{left:8px;top:38%}.buried-right{right:8px;top:56%}.gem-grid.in-view .gem-sparkles{animation:gem-shine 1.6s ease-in-out 2 both}.gem-item:nth-child(2) .gem-sparkles{animation-delay:.2s}.gem-item:nth-child(3) .gem-sparkles{animation-delay:.4s}.gem-item:nth-child(4) .gem-sparkles{animation-delay:.6s}@keyframes gem-shine{0%,100%{opacity:.75}50%{opacity:1;filter:drop-shadow(0 0 5px #FFF6E8)}}.garden-flowers.left{left:-44px;bottom:32px}.garden-flowers.right{right:-58px;top:46%}.garden-flowers{width:clamp(180px,22vw,300px)}@media(max-width:1150px){.buried-object{opacity:.3;left:-20px}.buried-right{left:auto;right:-20px}}@media(max-width:560px){.buried-object{display:none}.garden-flowers.left{left:-85px;bottom:20px}.garden-flowers.right{right:-90px;top:45%}}
-
-/* Approved homepage revisions: equal intro typography and reserved flower space. */
-.section-heading .section-description,.contact-copy .section-description,.case-hero .section-description{font-size:clamp(1.02rem,2vw,1.25rem);line-height:1.5;margin:10px auto 0;max-width:760px;font-weight:400}
-.garden-heading{display:grid;grid-template-columns:auto minmax(0,max-content);align-items:center;justify-content:center;gap:0 15px;margin-bottom:0}
-.garden-heading>div:nth-child(2){min-width:0;text-align:left}
-.garden-heading .section-description{grid-column:1/-1;text-align:center;margin-top:10px}
-.flower-strip{width:min(100%,410px);height:100px;margin:10px auto 4px;display:grid;place-items:center;pointer-events:none}
-.flower-strip svg{width:100%;height:100%;overflow:visible}
-.flower-strip .bloom{transform-box:fill-box;transform-origin:center bottom}
-.js .flower-strip .bloom{opacity:0;scale:.15}
-.js .garden.watering-active .flower-strip .bloom{animation:flower-bloom .8s var(--bloom-delay) cubic-bezier(.2,.75,.3,1.2) both}
-@keyframes flower-bloom{0%{opacity:0;scale:.15}65%{opacity:1;scale:1.1}100%{opacity:1;scale:1}}
-.watering.in-view .can-body{transform-box:view-box;transform-origin:72px 65px;animation:pour-revised 2.5s ease-in-out both}
-.watering.in-view .water-drops{animation:water-revised 2.5s linear both}
-@keyframes pour-revised{0%,100%{transform:rotate(0)}24%,76%{transform:rotate(28deg)}}
-@keyframes water-revised{0%,24%,85%,100%{opacity:0;transform:translateY(-3px)}32%,73%{opacity:1;transform:translateY(9px)}}
-.root-card{display:flex;align-items:center;justify-content:center;min-height:85px;text-align:center}
-.root-card h3{margin:0}.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;align-items:start}
-.more-tools{margin:8px 0 0}.more-tools summary{font-weight:800;cursor:pointer;font-size:.92rem;text-decoration:underline;text-underline-offset:3px}.more-tools p{margin:7px 0 0}.roll-inner>.center{margin-top:25px}
-.certification{display:flex;gap:12px;align-items:center;justify-content:center;margin:24px auto 0;text-align:left}.certification svg{width:43px;flex:none}.certification p{margin:3px 0 0;font-size:1rem}
-/* Closed door, opening on door/button hover or focus. */
-.door-trigger{cursor:pointer;outline-offset:5px}.door-trigger:focus-visible{outline:3px solid var(--yellow)}
-.wooden-door{transform-box:fill-box;transform-origin:left center;transition:transform .85s cubic-bezier(.2,.7,.25,1)}
-.cave-halo,.cave-scene.in-view .cave-halo{animation:none;opacity:.12;transition:opacity .8s}.door-beam{opacity:0;transition:opacity .8s}
-.cave.door-open .wooden-door,.cave:has(.door-trigger:hover) .wooden-door,.cave:has(#contact-button:hover) .wooden-door,.cave:has(#contact-button:focus-visible) .wooden-door{transform:scaleX(.23) skewY(-9deg)}
-.cave.door-open .cave-halo,.cave:has(.door-trigger:hover) .cave-halo,.cave:has(#contact-button:hover) .cave-halo,.cave:has(#contact-button:focus-visible) .cave-halo{opacity:1}
-.cave.door-open .door-beam,.cave:has(.door-trigger:hover) .door-beam,.cave:has(#contact-button:hover) .door-beam,.cave:has(#contact-button:focus-visible) .door-beam{opacity:.26}
-.cave #contact-button{transition:box-shadow .6s,transform .4s}.cave.door-open #contact-button,.cave:has(.door-trigger:hover) #contact-button,.cave:has(#contact-button:hover) #contact-button{box-shadow:0 0 28px #F7E59C88;transform:translateY(-2px)}
-/* Full editorial case study, not a card. */
-.case-study{background:var(--cream)}.case-wrap{max-width:1040px}.case-hero{text-align:center;margin:20px auto 48px}.case-hero .tags{justify-content:center;margin:18px auto 24px}.case-hero-image{width:100%;height:auto;border-radius:18px;max-height:460px;object-fit:contain;background:#F7E59C;border:1px solid #D1AE91}
-.case-section{padding:32px 0;border-top:1px solid #D1AE91}.case-section h2{font-size:clamp(1.8rem,3.4vw,2.65rem);margin:0 0 17px}.case-section h3{font-size:1.4rem;margin:23px 0 8px}.case-section p,.case-responsibilities{max-width:800px;line-height:1.7}.case-section p+p{margin-top:12px}.case-responsibilities{padding-left:24px}.case-responsibilities li{margin:6px 0}.case-work{margin:30px 0 0}.case-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.sample{display:grid;place-items:center;aspect-ratio:16/9;text-align:center;padding:12px;border-radius:14px;border:1px dashed #A88D78;font-size:1rem;font-weight:700}.sample.lavender{background:var(--lavender)}.sample.green{background:var(--garden)}.sample.blue{background:var(--blue)}.sample.wide{margin-top:16px;aspect-ratio: 2.5/1}.case-impact{text-align:center;background:var(--garden);border:0;border-radius:18px;padding:32px 20px;margin:10px 0 35px}.case-impact p{margin:auto}.case-impact h3{margin:0 0 12px}.impact-number{font-family:var(--heading);font-size:clamp(3.1rem,8vw,5rem);line-height:1.1;display:block}
-@media(min-width:1180px){.tool-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:650px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.garden-heading{gap:0 8px}.flower-strip{height:77px}.case-samples{gap:10px}.sample{font-size:.85rem}.case-section{padding:24px 0}}
-@media(prefers-reduced-motion:reduce){.js .flower-strip .bloom{opacity:1;scale:1;animation:none!important}.watering.in-view .can-body,.watering.in-view .water-drops{animation:none!important}.water-drops{opacity:0}.wooden-door,.door-beam,.cave-halo{transition:none!important}}

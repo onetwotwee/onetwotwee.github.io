@@ -2,11 +2,6 @@
 (() => {
   'use strict';
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.documentElement.classList.add('js');
-  const watering=document.querySelector('.watering');
-  if(watering){const garden=watering.closest('.garden');const start=()=>garden.classList.add('watering-active');if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){start();io.disconnect();}},{threshold:.12});io.observe(watering);}else start();}
-  const toolsButton=document.querySelector('#all-tools');
-  if(toolsButton){const details=[...document.querySelectorAll('.more-tools')];const sync=()=>{const all=details.every(d=>d.open);toolsButton.textContent=all?'Collapse all tools':'Explore all tools';toolsButton.setAttribute('aria-expanded',String(all));};toolsButton.addEventListener('click',()=>{const open=!details.every(d=>d.open);details.forEach(d=>d.open=open);sync();});details.forEach(d=>d.addEventListener('toggle',sync));}
   const reveal = document.querySelectorAll('.reveal-on-scroll');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
@@ -19,7 +14,7 @@
 
   const worm = document.querySelector('#worm-button');
   const speech = document.querySelector('#worm-speech');
-  const puns = ['Currently conducting root cause analysis.','Sometimes you have to think outside the planter box.','Every good story has a plot.','Working out the bugs. Please don’t tell the other bugs.','I’m a big believer in organic growth.','Teamwork makes the dirt work.','Still digging for answers.'];
+  const puns = ['Currently conducting root cause analysis.','Sometimes you have to think outside the planter box.','The plot thickens. So does the soil.','Working out the bugs. Please don’t tell the other bugs.','I’m a big believer in organic growth.','Teamwork makes the dirt work.','Still digging for answers.'];
   let punIndex = 0;
   if (worm && speech) worm.addEventListener('click', () => {
     speech.textContent = puns[punIndex++ % puns.length];
@@ -85,22 +80,14 @@
       refresh();buttons[0].focus({preventScroll:true});
     });
   }
-  // Add an approved public email and LinkedIn URL here when ready.
-  const contactEmail = '';
-  const linkedinUrl = '';
-  const cave = document.querySelector('.cave');
-  const door = document.querySelector('.door-trigger');
   const contact = document.querySelector('#contact-button');
   const note = document.querySelector('#contact-note');
-  if (cave && door && contact && note) {
-    let pinned=false;
-    const toggle=()=>{pinned=!pinned;cave.classList.toggle('door-open',pinned);door.setAttribute('aria-pressed',String(pinned));};
-    door.addEventListener('click',toggle);
-    door.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
-    const show=(message)=>{note.textContent=message;note.hidden=false;contact.setAttribute('aria-expanded','true');};
-    const mail=()=>{if(contactEmail){window.location.href='mailto:'+contactEmail+'?subject='+encodeURIComponent("Let's break new ground!");}else show('Contact email will be added soon.');};
-    contact.addEventListener('click',mail);
-    document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.contact==='Email')mail();else if(linkedinUrl)window.open(linkedinUrl,'_blank','noopener,noreferrer');else show('LinkedIn details will be added soon.');}));
-    if(contactEmail){const copy=document.createElement('button');copy.type='button';copy.textContent='Copy email address';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(contactEmail);show('Email address copied.');}catch{show(contactEmail);}});document.querySelector('.contact-links').append(copy);}
+  if (contact && note) {
+    const display = (show, label) => {
+      note.textContent = label ? `${label} details will be added before the portfolio launches.` : 'Contact information will be added before the portfolio launches.';
+      note.hidden = !show;contact.setAttribute('aria-expanded',String(show));
+    };
+    contact.addEventListener('click',()=>display(note.hidden));
+    document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListener('click',()=>display(true,button.dataset.contact)));
   }
 })();
